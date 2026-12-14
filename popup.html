@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Quick Reminder</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="main-container">
+      <header class="header card">
+        <img class="header__icon" src="icons/icon48.png" alt="" width="32" height="32" />
+        <div>
+          <h1 class="header__title">Quick Reminder</h1>
+          <p class="header__subtitle">Repeating nudges, even when this popup is closed.</p>
+        </div>
+      </header>
+
+      <div id="reminders-list" class="reminders-list">
+        <!-- Reminders injected here -->
+      </div>
+
+      <div class="footer-actions card">
+        <button id="add-reminder" class="button button--ghost button--add" type="button">+ Add Reminder</button>
+        <button id="test" class="link-button" type="button">Send a test notification now</button>
+        <p class="notice" id="notice" role="status" hidden></p>
+      </div>
+    </main>
+
+    <template id="reminder-template">
+      <article class="card reminder-card">
+        <div class="field">
+          <label class="field__label reminder-label">Reminder</label>
+          <textarea
+            class="input input--textarea reminder-text"
+            rows="2"
+            maxlength="200"
+            placeholder="What should I remind you about?"
+            autocomplete="off"
+            spellcheck="false"
+          ></textarea>
+          <p class="field__meta"><span class="char-count">0</span>/200</p>
+        </div>
+
+        <div class="field">
+          <label class="field__label reminder-interval-label">Remind me every (minutes)</label>
+          <input type="number" min="1" class="input reminder-interval" />
+        </div>
+
+        <div class="actions">
+          <button class="button button--primary reminder-start" type="button">Start Reminder</button>
+          <button class="button button--ghost reminder-stop" type="button">Stop Reminder</button>
+        </div>
+
+        <section class="status reminder-status" aria-live="polite">
+          <p class="status__line">
+            <span class="status__dot status-dot" aria-hidden="true"></span>
+            <span class="status__text status-text">Reminder is stopped</span>
+          </p>
+          <p class="status__next status-next" hidden></p>
+        </section>
+        
+        <button class="button--delete" type="button" aria-label="Delete reminder">✕</button>
+      </article>
+    </template>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
